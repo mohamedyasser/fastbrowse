@@ -15,7 +15,7 @@ from pathlib import Path
 os.environ.setdefault("BU_NAME", "fastbrowse")  # browser_harness reads BU_NAME at import time
 
 from browser_harness import _ipc as ipc  # noqa: E402
-from browser_harness.admin import NAME as DAEMON, restart_daemon  # noqa: E402
+from browser_harness.admin import NAME as DAEMON, daemon_browser_kind, restart_daemon  # noqa: E402
 from browser_harness.helpers import cdp  # noqa: E402
 from laya_ultrafast import Agent  # noqa: E402
 from laya_ultrafast.browser import Browser, StalePage  # noqa: E402
@@ -171,7 +171,9 @@ def chrome_session(isolated=False, port=9333, profile=None, headed=False):
         with isolated_chrome(port, profile, not headed):
             yield
         return
-    reset_daemon()
+    # Chrome asks "Allow remote debugging?" once per CDP connection, so keep an already-approved local daemon alive.
+    if daemon_browser_kind(DAEMON) != "local":
+        reset_daemon()
     os.environ.pop("BU_CDP_URL", None)
     yield
 

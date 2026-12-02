@@ -158,5 +158,16 @@ def test_a_leading_double_dash_forwarded_by_pnpm_is_dropped(monkeypatch):
 def test_attaching_to_your_chrome_clears_a_stale_isolated_endpoint(monkeypatch):
     monkeypatch.setenv("BU_CDP_URL", "http://127.0.0.1:9333")
     monkeypatch.setattr(fastbrowse, "reset_daemon", lambda: None)
+    monkeypatch.setattr(fastbrowse, "daemon_browser_kind", lambda name: None)
     with fastbrowse.chrome_session(isolated=False):
         assert "BU_CDP_URL" not in os.environ
+
+
+@pytest.mark.parametrize("kind, resets", [("local", 0), ("cdp", 1), (None, 1)])
+def test_an_approved_local_daemon_is_reused_so_chrome_does_not_ask_again(monkeypatch, kind, resets):
+    calls = []
+    monkeypatch.setattr(fastbrowse, "reset_daemon", lambda: calls.append(1))
+    monkeypatch.setattr(fastbrowse, "daemon_browser_kind", lambda name: kind)
+    with fastbrowse.chrome_session(isolated=False):
+        pass
+    assert len(calls) == resets
