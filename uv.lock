@@ -90,7 +90,7 @@ wheels = [
 ]
 
 [[package]]
-name = "flowfy-browse"
+name = "fastbrowse"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

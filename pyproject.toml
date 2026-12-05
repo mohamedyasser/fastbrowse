@@ -1,7 +1,7 @@
 [project]
-name = "flowfy-browse"
+name = "fastbrowse"
 version = "0.1.0"
-description = "Fast, vetoable, read-first browsing for the Flowfy prospect agent (fastbrowse + LinkedIn tools)."
+description = "Fast, vetoable, read-first browsing (fastbrowse + LinkedIn tools)."
 requires-python = ">=3.12"
 dependencies = [
     "laya-ultrafast @ git+https://github.com/ipenywis/laya-ultrafast@571431b7d142d54f49ad962d9d083d9b7bb20040",

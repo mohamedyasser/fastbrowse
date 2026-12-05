@@ -101,6 +101,8 @@ def attempt(factory, url, goal, success, max_steps, deny):
 
 
 def browse(url, goal, *, success=None, max_steps=10, retries=1, deny=DENY, factory=Agent):
+    if factory is Agent:
+        ensure_services()
     for key, value in LOCAL_PLANNER.items():
         os.environ.setdefault(key, value)
     last = None
@@ -127,6 +129,31 @@ def stop_live_daemon(grace=0.5):
             return
         time.sleep(0.05)
     os.kill(pid, signal.SIGKILL)
+
+
+OLLAMA_HEALTH = "http://127.0.0.1:11434/api/tags"
+LOG_DIR = Path.home() / ".cache" / "fastbrowse"
+
+
+def is_up(url):
+    try:
+        urllib.request.urlopen(url, timeout=1)
+        return True
+    except OSError:
+        return False
+
+
+def ensure_services(timeout=20):
+    if is_up(OLLAMA_HEALTH):
+        return
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    with open(LOG_DIR / "ollama.log", "ab") as log:
+        subprocess.Popen(["ollama", "serve"], stdout=log, stderr=log, start_new_session=True)
+    deadline = time.monotonic() + timeout
+    while not is_up(OLLAMA_HEALTH):
+        if time.monotonic() > deadline:
+            raise RuntimeError(f"ollama did not come up within {timeout}s, see {LOG_DIR / 'ollama.log'}")
+        time.sleep(0.5)
 
 
 def reset_daemon():

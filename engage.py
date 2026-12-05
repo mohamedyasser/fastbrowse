@@ -13,11 +13,11 @@ DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 MAX_COMMENT = 600
 COMMENT_LABELS = ("Comment", "تعليق")
 SYSTEM = (
-    "You draft a LinkedIn comment for a Flowfy co-founder. Flowfy connects a store's real orders to its ad "
-    "platforms: server-side tracking, event deduplication and attribution.\n"
+    "You draft a LinkedIn comment for a founder who works on ecommerce ad tracking: connecting a store's real "
+    "orders to its ad platforms with server-side tracking, event deduplication and attribution.\n"
     "Rules: reply in the same language and dialect as the post (Egyptian Arabic for Egyptian Arabic posts). "
     "Two or three short sentences. Add one concrete insight that builds on the post, then end with one genuine "
-    "question. Mention Flowfy only when the post is directly about tracking, attribution or numbers that do not "
+    "question. Mention your product only when the post is directly about tracking, attribution or numbers that do not "
     "match the store, and then in one clause, never a link or a pitch. No hashtags, no emojis, no flattery. "
     "Output only the comment text."
 )

@@ -5,7 +5,7 @@ import time
 import urllib.request
 from dataclasses import asdict
 
-from fastbrowse import add_session_arguments, open_page, parse_arguments, session_from, settle
+from fastbrowse import add_session_arguments, ensure_services, open_page, parse_arguments, session_from, settle
 from linkedin import is_login_wall, parse_feed, post_key, profile_activity_url
 
 SIDECAR = "http://127.0.0.1:8765"
@@ -69,6 +69,8 @@ def main():
     add_session_arguments(parser)
     args = parse_arguments(parser)
 
+    if args.triage:
+        ensure_services()
     results = []
     with session_from(args):
         for index, value in enumerate(args.profiles):

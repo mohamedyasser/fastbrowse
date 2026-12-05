@@ -350,7 +350,7 @@ Tip: small local models are weak at Arabic. Use `--text` with your own text, it 
 
 Maximum comment length is 600 characters.
 
-The automatic draft uses a prompt written for Flowfy in the `SYSTEM` constant in `engage.py`. Edit it before using the draft for anything else.
+The automatic draft uses a prompt for an ecommerce ad-tracking founder in the `SYSTEM` constant in `engage.py`. Edit it before using the draft for anything else.
 
 ## Usage from Python
 
